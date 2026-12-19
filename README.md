@@ -41,3 +41,9 @@ With `main`, you can update your listing by pushing to your own repository. For 
 ## Installation
 
 The registry supplies previews. Each host decides which releases it can install. Personal OS checks the plugin ID and repository against its reviewed releases and verifies the archive checksum during the build. Changing a preview cannot select a different archive or version.
+
+## Point Personal OS at another registry
+
+Set `OS_PLUGIN_REGISTRY` to the new GitHub `owner/repository` and redeploy the host. The default is `aarondfrancis/os-plugins`. The host reads `registry.json` from the `main` branch, so a registry move can keep every plugin repository and listing in place.
+
+Personal OS caches the catalog for five minutes. If it can’t refresh the registry, it can show a saved copy for up to 24 hours. Installed plugins keep their local controls even when a listing disappears.
