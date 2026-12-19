@@ -1,0 +1,11 @@
+{
+  "$schema": "./schemas/registry.v1.json",
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "id": "hello",
+      "repository": "aarondfrancis/os-plugin-hello",
+      "ref": "main"
+    }
+  ]
+}

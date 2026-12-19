@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aarondfrancis/os-plugins/main/schemas/plugin.v1.json",
+  "title": "Laravel OS plugin listing v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "summary", "description", "author"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": {
+      "type": "string",
+      "description": "The plugin ID registered with the host and the registry.",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "name": { "type": "string", "pattern": "\\S", "maxLength": 64 },
+    "summary": {
+      "type": "string",
+      "description": "One sentence for the search result.",
+      "pattern": "\\S",
+      "maxLength": 160
+    },
+    "description": {
+      "type": "string",
+      "description": "Plain text for the full listing. Separate paragraphs with blank lines.",
+      "pattern": "\\S",
+      "maxLength": 4000
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "pattern": "\\S", "maxLength": 80 },
+        "github": {
+          "type": "string",
+          "description": "GitHub username without the @.",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+        }
+      }
+    },
+    "category": { "type": "string", "pattern": "\\S", "maxLength": 40 },
+    "keywords": {
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "\\S", "maxLength": 32 }
+    },
+    "icon": { "$ref": "#/$defs/image", "description": "Square app icon." },
+    "screenshots": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "alt"],
+        "properties": {
+          "path": { "$ref": "#/$defs/image" },
+          "alt": { "type": "string", "pattern": "\\S", "maxLength": 200 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "image": {
+      "type": "string",
+      "description": "Image path relative to the repository root, at the same Git ref as os-plugin.json.",
+      "maxLength": 200,
+      "pattern": "^([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(png|jpe?g|webp)$"
+    }
+  }
+}
