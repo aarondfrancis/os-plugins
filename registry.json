@@ -7,5 +7,12 @@
       "repository": "aarondfrancis/os-plugin-hello",
       "ref": "main"
     }
+  ],
+  "worksWith": [
+    {
+      "id": "os-drop",
+      "repository": "aarondfrancis/os-drop",
+      "ref": "main"
+    }
   ]
 }

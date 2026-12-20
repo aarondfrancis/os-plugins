@@ -1,10 +1,17 @@
-# Laravel OS plugin registry
+# Laravel OS catalog
 
-Want to publish a plugin preview? Put `os-plugin.json` in the root of your public GitHub repository, commit your images, and add one entry to [registry.json](registry.json). [Hello](https://github.com/aarondfrancis/os-plugin-hello/blob/main/os-plugin.json) is a working example.
+Publish your listing and images in your own public GitHub repository. Add the repository to [registry.json](registry.json) so people can find it in the Laravel OS catalog.
+
+| Section | Registry key | File at the root of your repository | Example |
+| --- | --- | --- | --- |
+| Plugins | `plugins` | `os-plugin.json` | [Hello](https://github.com/aarondfrancis/os-plugin-hello/blob/main/os-plugin.json) |
+| Works with Laravel OS | `worksWith` | `os-app.json` | [OS Drop](https://github.com/aarondfrancis/os-drop/blob/main/os-app.json) |
+
+Use **Works with Laravel OS** for companion apps people set up separately. The catalog links to the repository’s GitHub Releases page. Opening a listing never downloads an app, installs a plugin, or triggers a workspace build.
 
 ## Write the listing
 
-Use the [v1 listing schema](schemas/plugin.v1.json) for editor completion and validation. The catalog reads the summary on the browse page and the full description on the plugin page. Use plain text. Give each screenshot a short description of what the reader will see.
+Both sections use the [v1 listing schema](schemas/plugin.v1.json). People see the summary in search results and the full description when they open the listing. Use plain text. Give each screenshot a short description of what it shows.
 
 ```json
 {
@@ -19,24 +26,31 @@ Use the [v1 listing schema](schemas/plugin.v1.json) for editor completion and va
   "keywords": ["testing", "deployment"],
   "icon": "store/icon.png",
   "screenshots": [
-    { "path": "store/light.png", "alt": "Hello showing the installed version" }
+    { "path": "store/light.png", "alt": "Hello showing the installed version in light mode", "theme": "light" },
+    { "path": "store/dark.png", "alt": "Hello showing the installed version in dark mode", "theme": "dark" }
   ]
 }
 ```
 
-Only `schemaVersion`, `id`, `name`, `summary`, `description` and `author.name` are required. Use the same ID as your Go plugin manifest. Keep the JSON file under 32 KiB.
+Only `schemaVersion`, `id`, `name`, `summary`, `description` and `author.name` are required. Use the ID from the registry. For plugins, it must also match the Go plugin manifest. Keep the JSON file under 32 KiB.
 
-Use a square icon and up to eight PNG, JPEG or WebP screenshots. Paths start at the root of the plugin repository and use the same Git ref as the listing. Keep file names simple, like `store/dark-mode.png`. Use demo data in public screenshots.
+Use a square icon and up to eight PNG, JPEG or WebP screenshots in total. Paths start at the root of your repository and use the same Git ref as the listing. Keep file names simple, like `store/dark-mode.png`. Use demo data in public screenshots.
+
+Set `theme` to `light` or `dark` on each screenshot that needs a particular background. Leave it out for an image that works in both themes. The gallery follows the workspace theme, including changes to the system appearance in System mode. If no images match, the catalog hides the gallery.
 
 ## Register the repository
 
-Add an entry to the `plugins` array in [registry.json](registry.json) and open a pull request. Each ID and repository must be unique. The [registry schema](schemas/registry.v1.json) defines the format.
+Add an entry to `plugins` or `worksWith` in [registry.json](registry.json) and open a pull request. Keep IDs and repositories unique across both lists. The catalog accepts up to 100 entries in total. The [registry schema](schemas/registry.v1.json) defines the format.
 
 ```json
-{ "id": "hello", "repository": "aarondfrancis/os-plugin-hello", "ref": "main" }
+{
+  "schemaVersion": 1,
+  "plugins": [{ "id": "hello", "repository": "aarondfrancis/os-plugin-hello", "ref": "main" }],
+  "worksWith": [{ "id": "os-drop", "repository": "aarondfrancis/os-drop", "ref": "main" }]
+}
 ```
 
-With `main`, you can update your listing by pushing to your own repository. For a fixed preview, use a commit SHA. The catalog fetches `https://raw.githubusercontent.com/{repository}/{ref}/os-plugin.json` and resolves images alongside it. Allow a few minutes for GitHub and the workspace cache to pick up changes.
+With `main`, you can update your listing by pushing to your own repository. For a fixed preview, use a commit SHA. The catalog fetches the listing and images directly from GitHub. Allow a few minutes for GitHub and the workspace cache to pick up changes.
 
 ## Installation
 
