@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/aarondfrancis/os-plugins/main/schemas/registry.v1.json",
-  "title": "Laravel OS plugin registry v1",
+  "title": "Laravel OS catalog registry v1",
+  "description": "Keep IDs and repositories unique across both lists. The catalog accepts up to 100 entries in total and preserves the order within each list.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "plugins"],
@@ -9,10 +10,19 @@
     "$schema": { "type": "string" },
     "schemaVersion": { "const": 1 },
     "plugins": {
+      "$ref": "#/$defs/entries",
+      "description": "Plugins with an os-plugin.json listing. The workspace decides which releases it can install."
+    },
+    "worksWith": {
+      "$ref": "#/$defs/entries",
+      "description": "Companion apps with an os-app.json listing. Users set up these apps outside Laravel OS."
+    }
+  },
+  "$defs": {
+    "entries": {
       "type": "array",
       "maxItems": 100,
       "uniqueItems": true,
-      "description": "Keep plugin IDs and repositories unique. The catalog preserves this order.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -26,7 +36,7 @@
           },
           "ref": {
             "type": "string",
-            "description": "A branch, tag or commit containing os-plugin.json at the repository root.",
+            "description": "A branch, tag or commit containing the listing at the repository root.",
             "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}$"
           }
         }

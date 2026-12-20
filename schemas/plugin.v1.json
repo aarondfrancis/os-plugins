@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/aarondfrancis/os-plugins/main/schemas/plugin.v1.json",
-  "title": "Laravel OS plugin listing v1",
+  "title": "Laravel OS catalog listing v1",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "id", "name", "summary", "description", "author"],
@@ -10,7 +10,7 @@
     "schemaVersion": { "const": 1 },
     "id": {
       "type": "string",
-      "description": "The plugin ID registered with the host and the registry.",
+      "description": "The ID in registry.json. For plugins, use the Go manifest ID.",
       "pattern": "^[a-z][a-z0-9-]{0,63}$"
     },
     "name": { "type": "string", "pattern": "\\S", "maxLength": 64 },
@@ -56,7 +56,11 @@
         "required": ["path", "alt"],
         "properties": {
           "path": { "$ref": "#/$defs/image" },
-          "alt": { "type": "string", "pattern": "\\S", "maxLength": 200 }
+          "alt": { "type": "string", "pattern": "\\S", "maxLength": 200 },
+          "theme": {
+            "description": "Show this screenshot only in the matching workspace theme. Omit to show it in both.",
+            "enum": ["light", "dark"]
+          }
         }
       }
     }
@@ -64,7 +68,7 @@
   "$defs": {
     "image": {
       "type": "string",
-      "description": "Image path relative to the repository root, at the same Git ref as os-plugin.json.",
+      "description": "Image path relative to the repository root, at the same Git ref as the listing.",
       "maxLength": 200,
       "pattern": "^([A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(png|jpe?g|webp)$"
     }
