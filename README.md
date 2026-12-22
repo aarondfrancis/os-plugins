@@ -5,7 +5,7 @@ Publish your listing and images in your own public GitHub repository. Add the re
 | Section | Registry key | File at the root of your repository | Example |
 | --- | --- | --- | --- |
 | Plugins | `plugins` | `os-plugin.json` | [Hello](https://github.com/aarondfrancis/os-plugin-hello/blob/main/os-plugin.json) |
-| Works with Laravel OS | `worksWith` | `os-app.json` | [OS Drop](https://github.com/aarondfrancis/os-drop/blob/main/os-app.json) |
+| Works with Laravel OS | `worksWith` | `os-app.json` | [Dropmunk](https://github.com/aarondfrancis/os-drop/blob/main/os-app.json) |
 
 Use **Works with Laravel OS** for companion apps people set up separately. The catalog links to the repository’s GitHub Releases page. Opening a listing never downloads an app, installs a plugin, or triggers a workspace build.
 
@@ -37,6 +37,8 @@ Only `schemaVersion`, `id`, `name`, `summary`, `description` and `author.name` a
 Use a square icon and up to eight PNG, JPEG or WebP screenshots in total. Paths start at the root of your repository and use the same Git ref as the listing. Keep file names simple, like `store/dark-mode.png`. Use demo data in public screenshots.
 
 Set `theme` to `light` or `dark` on each screenshot that needs a particular background. Leave it out for an image that works in both themes. The gallery follows the workspace theme, including changes to the system appearance in System mode. If no images match, the catalog hides the gallery.
+
+For example, [Dropmunk](https://github.com/aarondfrancis/os-drop#readme) shows the destination picker, connected accounts, recent drops and appearance settings. Each screenshot has a light and dark version. That's eight images in the [listing](https://github.com/aarondfrancis/os-drop/blob/main/os-app.json) and four in the gallery at a time. The animated demo lives in the app's README because the catalog accepts still images only.
 
 ## Register the repository
 
