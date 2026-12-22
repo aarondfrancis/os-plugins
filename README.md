@@ -22,6 +22,7 @@ Both sections use the [v1 listing schema](schemas/plugin.v1.json). People see th
   "summary": "Check which version of Hello is running.",
   "description": "Open Hello after deployment to see the installed version.",
   "author": { "name": "Aaron Francis", "github": "aarondfrancis" },
+  "website": "https://example.com",
   "category": "Developer tools",
   "keywords": ["testing", "deployment"],
   "icon": "store/icon.png",
@@ -33,6 +34,8 @@ Both sections use the [v1 listing schema](schemas/plugin.v1.json). People see th
 ```
 
 Only `schemaVersion`, `id`, `name`, `summary`, `description` and `author.name` are required. Use the ID from the registry. For plugins, it must also match the Go plugin manifest. Keep the JSON file under 32 KiB.
+
+Set `website` to a public `https://` address to link it beside your GitHub repository. Personal OS versions without `website` support skip any listing that includes it, so update the host first.
 
 Use a square icon and up to eight PNG, JPEG or WebP screenshots in total. Paths start at the root of your repository and use the same Git ref as the listing. Keep file names simple, like `store/dark-mode.png`. Use demo data in public screenshots.
 
